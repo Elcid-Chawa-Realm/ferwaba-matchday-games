@@ -19,9 +19,31 @@ export type GameEvent = {
   homeTeam: string;
   awayTeam: string;
   startTime: string;
+  estimatedDurationMinutes: number;
+  joinOpensAt?: string;
+  joinClosesAt?: string;
   status: EventStatus;
   sponsorName: string;
   sponsorLogoUrl?: string;
+  broadcastPartner?: string;
+};
+
+export type Team = {
+  id: string;
+  name: string;
+  shortCode: string;
+  city?: string;
+  createdAt: string;
+};
+
+export type CatalogPlayer = {
+  id: string;
+  teamId: string;
+  teamName: string;
+  name: string;
+  jerseyNumber: string;
+  position: string;
+  createdAt: string;
 };
 
 export type Player = {
@@ -112,5 +134,6 @@ export type BeatBuzzerRun = {
   perfectShots: number;
   maxStreak: number;
   durationSeconds: number;
+  metadata?: Record<string, unknown>;
   createdAt: string;
 };

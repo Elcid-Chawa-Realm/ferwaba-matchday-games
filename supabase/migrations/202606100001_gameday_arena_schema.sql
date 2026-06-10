@@ -16,9 +16,13 @@ create table if not exists events (
   home_team text not null,
   away_team text not null,
   start_time timestamptz,
+  estimated_duration_minutes integer not null default 120,
+  join_opens_at timestamptz,
+  join_closes_at timestamptz,
   status text not null default 'draft' check (status in ('draft', 'published', 'live', 'completed', 'archived')),
   sponsor_name text,
   sponsor_logo_url text,
+  broadcast_partner text,
   created_by uuid references profiles(id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -215,8 +219,8 @@ create policy "public_read_voting_categories" on voting_categories for select us
 create policy "public_read_quest_missions" on quest_missions for select using (status in ('published', 'closed'));
 create policy "public_read_leaderboards" on leaderboard_entries for select using (true);
 
-insert into events (id, code, title, venue, home_team, away_team, start_time, status, sponsor_name)
-values ('00000000-0000-4000-8000-000000002026', 'DEMO2026', 'FERWABA GameDay Demo', 'BK Arena', 'REG BBC', 'Patriots BBC', '2026-08-15 18:00:00+02', 'live', 'Digital Realm Entertainment')
+insert into events (id, code, title, venue, home_team, away_team, start_time, estimated_duration_minutes, join_opens_at, join_closes_at, status, sponsor_name, broadcast_partner)
+values ('00000000-0000-4000-8000-000000002026', 'DEMO2026', 'FERWABA GameDay Demo', 'BK Arena', 'REG BBC', 'Patriots BBC', '2026-08-15 18:00:00+02', 120, '2026-08-15 17:30:00+02', '2026-08-15 20:30:00+02', 'live', 'Digital Realm Entertainment', 'Okapi Sports Network')
 on conflict (code) do nothing;
 
 insert into players (event_id, team_name, name, jersey_number, position)

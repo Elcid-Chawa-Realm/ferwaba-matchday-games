@@ -1,5 +1,5 @@
 import { ModuleKey } from "@/types/gameday";
-import { store } from "./store";
+import { data } from "./data";
 
 export async function upsertLeaderboardEntry(input: {
   eventId: string;
@@ -7,5 +7,5 @@ export async function upsertLeaderboardEntry(input: {
   module: ModuleKey;
   score: number;
 }) {
-  store.upsertLeaderboardEntry(input);
+  await data.upsertLeaderboardEntry(input);
 }

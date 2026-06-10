@@ -42,3 +42,82 @@ select {
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));
 }
+
+@layer components {
+  .input {
+    @apply w-full rounded border border-white/10 bg-court-night px-4 py-3 text-white outline-none ring-court-electric/40 transition placeholder:text-white/35 focus:ring-4;
+  }
+
+  .shot-ball {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    width: 3rem;
+    height: 3rem;
+    margin-left: -1.5rem;
+    border-radius: 9999px;
+    border: 2px solid rgb(254 215 170);
+    background:
+      linear-gradient(90deg, transparent 45%, rgba(17, 19, 29, 0.45) 45%, rgba(17, 19, 29, 0.45) 55%, transparent 55%),
+      linear-gradient(0deg, transparent 45%, rgba(17, 19, 29, 0.45) 45%, rgba(17, 19, 29, 0.45) 55%, transparent 55%),
+      #ff674d;
+    box-shadow: 0 0 24px rgba(255, 103, 77, 0.5);
+  }
+
+  .shot-ball-made {
+    animation: shot-made 780ms ease-out both;
+  }
+
+  .shot-ball-perfect {
+    animation: shot-perfect 820ms ease-out both;
+  }
+
+  .shot-ball-miss {
+    animation: shot-miss 760ms ease-out both;
+  }
+}
+
+@keyframes shot-made {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(0, -8.8rem) scale(0.78);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, -6.8rem) scale(0.48);
+    opacity: 0;
+  }
+}
+
+@keyframes shot-perfect {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  54% {
+    transform: translate(0, -9.4rem) scale(0.72);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, -7.2rem) scale(0.42);
+    opacity: 0;
+  }
+}
+
+@keyframes shot-miss {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(5.4rem, -8.5rem) scale(0.78);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(7rem, -2.2rem) scale(0.62);
+    opacity: 0;
+  }
+}

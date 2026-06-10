@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { store } from "@/lib/store";
+import { data } from "@/lib/data";
 
 const JoinSchema = z.object({
   eventCode: z.string().min(3),
@@ -14,9 +14,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid join details." }, { status: 400 });
   }
 
-  const result = store.joinFan(body.data.eventCode, body.data.nickname, body.data.deviceId);
+  const result = await data.joinFan(body.data.eventCode, body.data.nickname, body.data.deviceId);
   if (!result) {
     return NextResponse.json({ error: "Event code not found." }, { status: 404 });
+  }
+
+  if ("error" in result) {
+    return NextResponse.json({ error: result.error }, { status: 403 });
   }
 
   return NextResponse.json({

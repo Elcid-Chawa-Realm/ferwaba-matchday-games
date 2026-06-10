@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { store } from "@/lib/store";
+import { data } from "@/lib/data";
 
 const SubmitSchema = z.object({
   eventId: z.string().min(1),
@@ -19,6 +19,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid game submission." }, { status: 400 });
   }
 
-  const run = store.submitBeatBuzzer({ ...body.data, durationSeconds: 30 });
-  return NextResponse.json({ run, leaderboard: store.getLeaderboard(body.data.eventId, "beat_buzzer") });
+  const run = await data.submitBeatBuzzer({ ...body.data, durationSeconds: 30 });
+  return NextResponse.json({ run, leaderboard: await data.getLeaderboard(body.data.eventId, "beat_buzzer") });
 }

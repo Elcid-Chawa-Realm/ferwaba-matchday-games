@@ -1,6 +1,21 @@
 import { LeaderboardEntry } from "@/types/gameday";
 
-export function LeaderboardTable({ entries }: { entries: LeaderboardEntry[] }) {
+export function LeaderboardTable({
+  entries,
+  emptyMessage = "No scores yet. Once fans play, the leaderboard will update here.",
+}: {
+  entries: LeaderboardEntry[];
+  emptyMessage?: string;
+}) {
+  if (!entries.length) {
+    return (
+      <div className="rounded border border-white/10 bg-white/[0.04] p-6 text-center">
+        <p className="text-xl font-black text-court-electric">Waiting for the first score</p>
+        <p className="mt-2 text-sm leading-6 text-white/60">{emptyMessage}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-hidden rounded border border-white/10 bg-white/[0.04]">
       {entries.map((entry, index) => (

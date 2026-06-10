@@ -23,6 +23,7 @@ pnpm-debug.log*
 .eslintcache
 .turbo/
 .vercel/
+.data/
 
 # typescript
 *.tsbuildinfo

@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { BarChart3, Brain, CalendarPlus, Monitor } from "lucide-react";
+import { data } from "@/lib/data";
 import { store } from "@/lib/store";
 
-export default function AdminPage() {
-  const event = store.events[0];
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const [event] = await data.getEvents();
   const analytics = store.getAnalytics(event.id);
 
   return (
