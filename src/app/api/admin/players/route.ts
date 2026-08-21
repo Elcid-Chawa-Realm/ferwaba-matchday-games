@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { store } from "@/lib/store";
+import { assertFantasyAdmin } from "@/lib/fantasy/admin";
 
 const PlayerSchema = z.object({
   teamId: z.string().min(1),
@@ -10,13 +11,26 @@ const PlayerSchema = z.object({
 });
 
 export async function GET() {
+  try {
+    await assertFantasyAdmin();
+  } catch {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   return NextResponse.json(store.getCatalogPlayers());
 }
 
 export async function POST(request: Request) {
+  try {
+    await assertFantasyAdmin();
+  } catch {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   const body = PlayerSchema.safeParse(await request.json());
   if (!body.success) {
-    return NextResponse.json({ error: "Invalid player details." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid player details." },
+      { status: 400 },
+    );
   }
 
   const result = store.addCatalogPlayer(body.data);

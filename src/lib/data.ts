@@ -1,6 +1,12 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { store } from "@/lib/store";
-import { BeatBuzzerRun, EventStatus, GameEvent, LeaderboardEntry, ModuleKey } from "@/types/gameday";
+import {
+  BeatBuzzerRun,
+  EventStatus,
+  GameEvent,
+  LeaderboardEntry,
+  ModuleKey,
+} from "@/types/gameday";
 
 type EventRow = {
   id: string;
@@ -30,8 +36,8 @@ type LeaderboardRow = {
 function isSupabaseConfigured() {
   return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
+    process.env.SUPABASE_SERVICE_ROLE_KEY,
   );
 }
 
@@ -81,10 +87,14 @@ function eventInsert(input: {
 }) {
   const start = new Date(input.startTime);
   const joinOpensAt = new Date(start.getTime() - 30 * 60 * 1000).toISOString();
-  const joinClosesAt = new Date(start.getTime() + input.estimatedDurationMinutes * 60 * 1000).toISOString();
+  const joinClosesAt = new Date(
+    start.getTime() + input.estimatedDurationMinutes * 60 * 1000,
+  ).toISOString();
 
   return {
-    code: input.code || store.generateEventCode(input.homeTeam, input.awayTeam, input.startTime),
+    code:
+      input.code ||
+      store.generateEventCode(input.homeTeam, input.awayTeam, input.startTime),
     title: input.title?.trim() || `${input.homeTeam} vs ${input.awayTeam}`,
     venue: input.venue,
     home_team: input.homeTeam,
@@ -105,18 +115,45 @@ function getJoinState(event: GameEvent, now = new Date()) {
   }
 
   if (event.status === "draft") {
-    return { canJoin: false, reason: "This GameDay event is still being prepared." };
+    return {
+      canJoin: false,
+      reason: "This GameDay event is still being prepared.",
+    };
   }
 
   if (event.status === "live") {
+    const closesAt = event.joinClosesAt
+      ? new Date(event.joinClosesAt)
+      : new Date(
+          new Date(event.startTime).getTime() +
+            event.estimatedDurationMinutes * 60 * 1000,
+        );
+    if (now > closesAt) {
+      return { canJoin: false, reason: "This GameDay event has ended." };
+    }
     return { canJoin: true, reason: "Live now." };
   }
 
-  const opensAt = event.joinOpensAt ? new Date(event.joinOpensAt) : new Date(new Date(event.startTime).getTime() - 30 * 60 * 1000);
-  const closesAt = event.joinClosesAt ? new Date(event.joinClosesAt) : new Date(new Date(event.startTime).getTime() + event.estimatedDurationMinutes * 60 * 1000);
+  const opensAt = event.joinOpensAt
+    ? new Date(event.joinOpensAt)
+    : new Date(new Date(event.startTime).getTime() - 30 * 60 * 1000);
+  const closesAt = event.joinClosesAt
+    ? new Date(event.joinClosesAt)
+    : new Date(
+        new Date(event.startTime).getTime() +
+          event.estimatedDurationMinutes * 60 * 1000,
+      );
 
-  if (now < opensAt) return { canJoin: false, reason: `Join opens at ${opensAt.toLocaleString()}.` };
-  if (now > closesAt) return { canJoin: false, reason: "The fan participation window has closed." };
+  if (now < opensAt)
+    return {
+      canJoin: false,
+      reason: `Join opens at ${opensAt.toLocaleString()}.`,
+    };
+  if (now > closesAt)
+    return {
+      canJoin: false,
+      reason: "The fan participation window has closed.",
+    };
 
   return { canJoin: true, reason: "Join window is open." };
 }
@@ -179,11 +216,46 @@ export const data = {
       .single();
 
     if (error || !row) {
-      if (error?.code === "23505") return { error: "Event code already exists." };
+      if (error?.code === "23505")
+        return { error: "Event code already exists." };
       return store.createEvent(input);
     }
 
     return { event: toEvent(row as EventRow) };
+  },
+
+  async updateEvent(
+    eventId: string,
+    input: Partial<Parameters<typeof store.createEvent>[0]>,
+  ) {
+    const supabase = adminClient();
+    if (!supabase) return store.updateEvent(eventId, input);
+    const current = await this.getEvent(eventId);
+    if (!current) return { error: "Event not found." };
+    const next = { ...current, ...input };
+    const update = eventInsert(next);
+    const { data: row, error } = await supabase
+      .from("events")
+      .update(update)
+      .eq("id", eventId)
+      .select("*")
+      .single();
+    if (error || !row)
+      return {
+        error:
+          error?.code === "23505"
+            ? "Event code already exists."
+            : (error?.message ?? "Could not update event."),
+      };
+    return { event: toEvent(row as EventRow) };
+  },
+
+  async deleteEvent(eventId: string) {
+    const supabase = adminClient();
+    if (!supabase) return store.deleteEvent(eventId);
+    const { error } = await supabase.from("events").delete().eq("id", eventId);
+    if (error) return { error: error.message };
+    return { ok: true };
   },
 
   async joinFan(eventCode: string, nickname: string, deviceId?: string) {
@@ -197,13 +269,15 @@ export const data = {
     if (!supabase) return store.joinFan(eventCode, nickname, deviceId);
 
     let fanId: string | undefined;
+    let existingNickname: string | undefined;
     if (deviceId) {
       const { data: existingFan } = await supabase
         .from("fans")
-        .select("id")
+        .select("id,nickname")
         .eq("device_id", deviceId)
         .maybeSingle();
       fanId = existingFan?.id;
+      existingNickname = existingFan?.nickname;
     }
 
     if (!fanId) {
@@ -219,12 +293,28 @@ export const data = {
 
     await supabase
       .from("event_participants")
-      .upsert({ event_id: event.id, fan_id: fanId }, { onConflict: "event_id,fan_id" });
+      .upsert(
+        { event_id: event.id, fan_id: fanId },
+        { onConflict: "event_id,fan_id" },
+      );
 
-    return { fan: { id: fanId, nickname, deviceId, createdAt: new Date().toISOString() }, event };
+    const savedNickname = existingNickname ?? nickname;
+    return {
+      fan: {
+        id: fanId,
+        nickname: savedNickname,
+        deviceId,
+        createdAt: new Date().toISOString(),
+      },
+      event,
+    };
   },
 
-  async submitBeatBuzzer(input: Omit<BeatBuzzerRun, "id" | "createdAt" | "durationSeconds"> & { durationSeconds?: number }) {
+  async submitBeatBuzzer(
+    input: Omit<BeatBuzzerRun, "id" | "createdAt" | "durationSeconds"> & {
+      durationSeconds?: number;
+    },
+  ) {
     const supabase = adminClient();
     if (!supabase) return store.submitBeatBuzzer(input);
 
@@ -311,7 +401,12 @@ export const data = {
     }
 
     if (input.module !== "overall") {
-      const modules: ModuleKey[] = ["beat_buzzer", "predictions", "trivia", "quest"];
+      const modules: ModuleKey[] = [
+        "beat_buzzer",
+        "predictions",
+        "trivia",
+        "quest",
+      ];
       const { data: rows } = await supabase
         .from("leaderboard_entries")
         .select("score,module")
@@ -319,7 +414,10 @@ export const data = {
         .eq("fan_id", input.fanId)
         .in("module", modules);
 
-      const overall = (rows || []).reduce((total, row) => total + (row.score || 0), 0);
+      const overall = (rows || []).reduce(
+        (total, row) => total + (row.score || 0),
+        0,
+      );
       await supabase.from("leaderboard_entries").upsert(
         {
           event_id: input.eventId,
@@ -347,19 +445,25 @@ export const data = {
 
     if (error || !rows) return store.getLeaderboard(eventId, module);
 
-    const fanIds = [...new Set((rows as LeaderboardRow[]).map((row) => row.fan_id))];
+    const fanIds = [
+      ...new Set((rows as LeaderboardRow[]).map((row) => row.fan_id)),
+    ];
     const { data: fanRows } = fanIds.length
       ? await supabase.from("fans").select("id,nickname").in("id", fanIds)
       : { data: [] };
-    const nicknames = new Map((fanRows || []).map((fan) => [fan.id, fan.nickname]));
+    const nicknames = new Map(
+      (fanRows || []).map((fan) => [fan.id, fan.nickname]),
+    );
 
-    return (rows as LeaderboardRow[]).map((row): LeaderboardEntry => ({
-      eventId: row.event_id,
-      fanId: row.fan_id,
-      nickname: nicknames.get(row.fan_id) || "Fan",
-      module: row.module,
-      score: row.score,
-      updatedAt: row.updated_at,
-    }));
+    return (rows as LeaderboardRow[]).map(
+      (row): LeaderboardEntry => ({
+        eventId: row.event_id,
+        fanId: row.fan_id,
+        nickname: nicknames.get(row.fan_id) || "Fan",
+        module: row.module,
+        score: row.score,
+        updatedAt: row.updated_at,
+      }),
+    );
   },
 };

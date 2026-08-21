@@ -35,15 +35,55 @@ const demoEvent: GameEvent = {
 };
 
 const players: Player[] = [
-  { id: "p_1", eventId: demoEvent.id, teamName: "REG BBC", name: "Kenny Gasana", jerseyNumber: "10", position: "Guard" },
-  { id: "p_2", eventId: demoEvent.id, teamName: "REG BBC", name: "Aime Ndizeye", jerseyNumber: "21", position: "Forward" },
-  { id: "p_3", eventId: demoEvent.id, teamName: "Patriots BBC", name: "Aristide Mugabe", jerseyNumber: "8", position: "Guard" },
-  { id: "p_4", eventId: demoEvent.id, teamName: "Patriots BBC", name: "Prince Ibeh", jerseyNumber: "34", position: "Center" },
+  {
+    id: "p_1",
+    eventId: demoEvent.id,
+    teamName: "REG BBC",
+    name: "Kenny Gasana",
+    jerseyNumber: "10",
+    position: "Guard",
+  },
+  {
+    id: "p_2",
+    eventId: demoEvent.id,
+    teamName: "REG BBC",
+    name: "Aime Ndizeye",
+    jerseyNumber: "21",
+    position: "Forward",
+  },
+  {
+    id: "p_3",
+    eventId: demoEvent.id,
+    teamName: "Patriots BBC",
+    name: "Aristide Mugabe",
+    jerseyNumber: "8",
+    position: "Guard",
+  },
+  {
+    id: "p_4",
+    eventId: demoEvent.id,
+    teamName: "Patriots BBC",
+    name: "Prince Ibeh",
+    jerseyNumber: "34",
+    position: "Center",
+  },
 ];
 
 const seedTeams: Team[] = [
-  { id: "team_reg_bbc", name: "REG BBC", shortCode: "REG", city: "Kigali", createdAt: new Date().toISOString() },
-  { id: "team_patriots_bbc", name: "Patriots BBC", shortCode: "PAT", city: "Kigali", createdAt: new Date().toISOString() },
+  {
+    id: "team_reg_bbc",
+    name: "REG BBC",
+    shortCode: "REG",
+    city: "Kigali",
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "team_patriots_bbc",
+    name: "Patriots BBC",
+    shortCode: "PAT",
+    city: "Kigali",
+    createdAt: new Date().toISOString(),
+  },
 ];
 
 const predictionQuestions: PredictionQuestion[] = [
@@ -136,9 +176,30 @@ const questMissions: QuestMission[] = [
 ];
 
 const fans = new Map<string, Fan>([
-  ["fan_seed_1", { id: "fan_seed_1", nickname: "Elcid", createdAt: new Date().toISOString() }],
-  ["fan_seed_2", { id: "fan_seed_2", nickname: "KigaliHooper", createdAt: new Date().toISOString() }],
-  ["fan_seed_3", { id: "fan_seed_3", nickname: "FanMVP", createdAt: new Date().toISOString() }],
+  [
+    "fan_seed_1",
+    {
+      id: "fan_seed_1",
+      nickname: "Elcid",
+      createdAt: new Date().toISOString(),
+    },
+  ],
+  [
+    "fan_seed_2",
+    {
+      id: "fan_seed_2",
+      nickname: "KigaliHooper",
+      createdAt: new Date().toISOString(),
+    },
+  ],
+  [
+    "fan_seed_3",
+    {
+      id: "fan_seed_3",
+      nickname: "FanMVP",
+      createdAt: new Date().toISOString(),
+    },
+  ],
 ]);
 
 const participants = new Set<string>([
@@ -148,17 +209,62 @@ const participants = new Set<string>([
 ]);
 
 const leaderboard = new Map<string, LeaderboardEntry>([
-  [`${demoEvent.id}:fan_seed_1:beat_buzzer`, { eventId: demoEvent.id, fanId: "fan_seed_1", nickname: "Elcid", module: "beat_buzzer", score: 52, updatedAt: new Date().toISOString() }],
-  [`${demoEvent.id}:fan_seed_2:beat_buzzer`, { eventId: demoEvent.id, fanId: "fan_seed_2", nickname: "KigaliHooper", module: "beat_buzzer", score: 47, updatedAt: new Date().toISOString() }],
-  [`${demoEvent.id}:fan_seed_3:beat_buzzer`, { eventId: demoEvent.id, fanId: "fan_seed_3", nickname: "FanMVP", module: "beat_buzzer", score: 41, updatedAt: new Date().toISOString() }],
+  [
+    `${demoEvent.id}:fan_seed_1:beat_buzzer`,
+    {
+      eventId: demoEvent.id,
+      fanId: "fan_seed_1",
+      nickname: "Elcid",
+      module: "beat_buzzer",
+      score: 52,
+      updatedAt: new Date().toISOString(),
+    },
+  ],
+  [
+    `${demoEvent.id}:fan_seed_2:beat_buzzer`,
+    {
+      eventId: demoEvent.id,
+      fanId: "fan_seed_2",
+      nickname: "KigaliHooper",
+      module: "beat_buzzer",
+      score: 47,
+      updatedAt: new Date().toISOString(),
+    },
+  ],
+  [
+    `${demoEvent.id}:fan_seed_3:beat_buzzer`,
+    {
+      eventId: demoEvent.id,
+      fanId: "fan_seed_3",
+      nickname: "FanMVP",
+      module: "beat_buzzer",
+      score: 41,
+      updatedAt: new Date().toISOString(),
+    },
+  ],
 ]);
 
 const beatBuzzerRuns: BeatBuzzerRun[] = [];
 const predictionAnswers: PredictionAnswer[] = [];
 const votes: Vote[] = [
-  { eventId: demoEvent.id, categoryId: "vote_mvp", fanId: "fan_seed_1", playerId: "p_1" },
-  { eventId: demoEvent.id, categoryId: "vote_mvp", fanId: "fan_seed_2", playerId: "p_3" },
-  { eventId: demoEvent.id, categoryId: "vote_mvp", fanId: "fan_seed_3", playerId: "p_1" },
+  {
+    eventId: demoEvent.id,
+    categoryId: "vote_mvp",
+    fanId: "fan_seed_1",
+    playerId: "p_1",
+  },
+  {
+    eventId: demoEvent.id,
+    categoryId: "vote_mvp",
+    fanId: "fan_seed_2",
+    playerId: "p_3",
+  },
+  {
+    eventId: demoEvent.id,
+    categoryId: "vote_mvp",
+    fanId: "fan_seed_3",
+    playerId: "p_1",
+  },
 ];
 const questCompletions = new Set<string>();
 const dataDir = join(process.cwd(), ".data");
@@ -210,10 +316,15 @@ function normalizeEventCode(code: string) {
     .slice(0, 32);
 }
 
-function defaultJoinWindow(startTime: string, estimatedDurationMinutes: number) {
+function defaultJoinWindow(
+  startTime: string,
+  estimatedDurationMinutes: number,
+) {
   const start = new Date(startTime);
   const opens = new Date(start.getTime() - 30 * 60 * 1000);
-  const closes = new Date(start.getTime() + estimatedDurationMinutes * 60 * 1000);
+  const closes = new Date(
+    start.getTime() + estimatedDurationMinutes * 60 * 1000,
+  );
 
   return {
     joinOpensAt: opens.toISOString(),
@@ -253,7 +364,10 @@ function saveJsonFile<T>(filePath: string, value: T) {
   writeFileSync(filePath, JSON.stringify(value, null, 2));
 }
 
-function mergeByName<T extends { name: string }>(seedItems: T[], localItems: T[]) {
+function mergeByName<T extends { name: string }>(
+  seedItems: T[],
+  localItems: T[],
+) {
   const seen = new Set<string>();
   return [...seedItems, ...localItems].filter((item) => {
     const key = item.name.toLowerCase();
@@ -268,7 +382,10 @@ export const store = {
     return loadEvents();
   },
   generateEventCode(homeTeam: string, awayTeam: string, startTime: string) {
-    const base = normalizeEventCode(`${teamCode(homeTeam)}-${teamCode(awayTeam)}-${dateCode(startTime)}`) || "GAMEDAY";
+    const base =
+      normalizeEventCode(
+        `${teamCode(homeTeam)}-${teamCode(awayTeam)}-${dateCode(startTime)}`,
+      ) || "GAMEDAY";
     let code = base;
     let suffix = 2;
 
@@ -291,11 +408,18 @@ export const store = {
     sponsorName?: string;
     broadcastPartner?: string;
   }) {
-    const eventCode = normalizeEventCode(input.code || this.generateEventCode(input.homeTeam, input.awayTeam, input.startTime));
+    const eventCode = normalizeEventCode(
+      input.code ||
+        this.generateEventCode(input.homeTeam, input.awayTeam, input.startTime),
+    );
     if (!eventCode) return { error: "Event code is required." };
-    if (this.getEventByCode(eventCode)) return { error: "Event code already exists." };
+    if (this.getEventByCode(eventCode))
+      return { error: "Event code already exists." };
 
-    const joinWindow = defaultJoinWindow(input.startTime, input.estimatedDurationMinutes);
+    const joinWindow = defaultJoinWindow(
+      input.startTime,
+      input.estimatedDurationMinutes,
+    );
     const event: GameEvent = {
       id: makeId("event"),
       code: eventCode,
@@ -309,14 +433,57 @@ export const store = {
       joinClosesAt: joinWindow.joinClosesAt,
       status: input.status,
       sponsorName: input.sponsorName?.trim() || "Digital Realm Entertainment",
-      broadcastPartner: input.broadcastPartner?.trim() || "Okapi Sports Network",
+      broadcastPartner:
+        input.broadcastPartner?.trim() || "Okapi Sports Network",
     };
 
     saveEvents([event, ...this.events]);
     return { event };
   },
+  updateEvent(
+    eventId: string,
+    input: Partial<Parameters<typeof this.createEvent>[0]>,
+  ) {
+    const current = this.getEvent(eventId);
+    if (!current) return { error: "Event not found." };
+    const next = { ...current, ...input };
+    const joinWindow = defaultJoinWindow(
+      next.startTime,
+      next.estimatedDurationMinutes,
+    );
+    const event: GameEvent = {
+      ...next,
+      code: normalizeEventCode(next.code),
+      title: next.title?.trim() || current.title,
+      startTime: new Date(next.startTime).toISOString(),
+      joinOpensAt: joinWindow.joinOpensAt,
+      joinClosesAt: joinWindow.joinClosesAt,
+      sponsorName: next.sponsorName?.trim() || current.sponsorName,
+      broadcastPartner:
+        next.broadcastPartner?.trim() || current.broadcastPartner,
+    };
+    if (
+      event.code !== current.code &&
+      this.events.some(
+        (item) =>
+          item.id !== eventId &&
+          item.code.toLowerCase() === event.code.toLowerCase(),
+      )
+    ) {
+      return { error: "Event code already exists." };
+    }
+    saveEvents(this.events.map((item) => (item.id === eventId ? event : item)));
+    return { event };
+  },
+  deleteEvent(eventId: string) {
+    if (!this.getEvent(eventId)) return { error: "Event not found." };
+    saveEvents(this.events.filter((item) => item.id !== eventId));
+    return { ok: true };
+  },
   getEventByCode(code: string) {
-    return this.events.find((event) => event.code.toLowerCase() === code.toLowerCase());
+    return this.events.find(
+      (event) => event.code.toLowerCase() === code.toLowerCase(),
+    );
   },
   getEvent(eventId: string) {
     return this.events.find((event) => event.id === eventId);
@@ -327,7 +494,11 @@ export const store = {
   addTeam(input: { name: string; shortCode?: string; city?: string }) {
     const name = input.name.trim();
     if (!name) return { error: "Team name is required." };
-    if (this.getTeams().some((team) => team.name.toLowerCase() === name.toLowerCase())) {
+    if (
+      this.getTeams().some(
+        (team) => team.name.toLowerCase() === name.toLowerCase(),
+      )
+    ) {
       return { error: "Team already exists." };
     }
 
@@ -346,7 +517,12 @@ export const store = {
   getCatalogPlayers() {
     return loadJsonFile<CatalogPlayer[]>(catalogPlayersFile, []);
   },
-  addCatalogPlayer(input: { teamId: string; name: string; jerseyNumber?: string; position?: string }) {
+  addCatalogPlayer(input: {
+    teamId: string;
+    name: string;
+    jerseyNumber?: string;
+    position?: string;
+  }) {
     const team = this.getTeams().find((item) => item.id === input.teamId);
     if (!team) return { error: "Team not found." };
 
@@ -373,22 +549,47 @@ export const store = {
     }
 
     if (event.status === "draft") {
-      return { canJoin: false, reason: "This GameDay event is still being prepared." };
+      return {
+        canJoin: false,
+        reason: "This GameDay event is still being prepared.",
+      };
     }
 
     if (event.status === "live") {
+      const closesAt = event.joinClosesAt
+        ? new Date(event.joinClosesAt)
+        : new Date(
+            new Date(event.startTime).getTime() +
+              event.estimatedDurationMinutes * 60 * 1000,
+          );
+      if (now > closesAt) {
+        return { canJoin: false, reason: "This GameDay event has ended." };
+      }
       return { canJoin: true, reason: "Live now." };
     }
 
-    const opensAt = event.joinOpensAt ? new Date(event.joinOpensAt) : new Date(new Date(event.startTime).getTime() - 30 * 60 * 1000);
-    const closesAt = event.joinClosesAt ? new Date(event.joinClosesAt) : new Date(new Date(event.startTime).getTime() + event.estimatedDurationMinutes * 60 * 1000);
+    const opensAt = event.joinOpensAt
+      ? new Date(event.joinOpensAt)
+      : new Date(new Date(event.startTime).getTime() - 30 * 60 * 1000);
+    const closesAt = event.joinClosesAt
+      ? new Date(event.joinClosesAt)
+      : new Date(
+          new Date(event.startTime).getTime() +
+            event.estimatedDurationMinutes * 60 * 1000,
+        );
 
     if (now < opensAt) {
-      return { canJoin: false, reason: `Join opens at ${opensAt.toLocaleString()}.` };
+      return {
+        canJoin: false,
+        reason: `Join opens at ${opensAt.toLocaleString()}.`,
+      };
     }
 
     if (now > closesAt) {
-      return { canJoin: false, reason: "The fan participation window has closed." };
+      return {
+        canJoin: false,
+        reason: "The fan participation window has closed.",
+      };
     }
 
     return { canJoin: true, reason: "Join window is open." };
@@ -398,32 +599,48 @@ export const store = {
     const eventPlayers = players.filter((player) => player.eventId === eventId);
     if (!event) return eventPlayers;
 
-    const matchupTeams = new Set([event.homeTeam.toLowerCase(), event.awayTeam.toLowerCase()]);
+    const matchupTeams = new Set([
+      event.homeTeam.toLowerCase(),
+      event.awayTeam.toLowerCase(),
+    ]);
     const localEventPlayers = this.getCatalogPlayers()
       .filter((player) => matchupTeams.has(player.teamName.toLowerCase()))
-      .map((player): Player => ({
-        id: player.id,
-        eventId,
-        teamName: player.teamName,
-        name: player.name,
-        jerseyNumber: player.jerseyNumber,
-        position: player.position,
-      }));
+      .map(
+        (player): Player => ({
+          id: player.id,
+          eventId,
+          teamName: player.teamName,
+          name: player.name,
+          jerseyNumber: player.jerseyNumber,
+          position: player.position,
+        }),
+      );
 
     const existingIds = new Set(eventPlayers.map((player) => player.id));
-    return [...eventPlayers, ...localEventPlayers.filter((player) => !existingIds.has(player.id))];
+    return [
+      ...eventPlayers,
+      ...localEventPlayers.filter((player) => !existingIds.has(player.id)),
+    ];
   },
   getPredictions(eventId: string) {
-    return predictionQuestions.filter((question) => question.eventId === eventId && question.status !== "draft");
+    return predictionQuestions.filter(
+      (question) => question.eventId === eventId && question.status !== "draft",
+    );
   },
   getVotingCategories(eventId: string) {
-    return votingCategories.filter((category) => category.eventId === eventId && category.status !== "draft");
+    return votingCategories.filter(
+      (category) => category.eventId === eventId && category.status !== "draft",
+    );
   },
   getTrivia(eventId: string) {
-    return triviaQuestions.filter((question) => question.eventId === eventId).sort((a, b) => a.sortOrder - b.sortOrder);
+    return triviaQuestions
+      .filter((question) => question.eventId === eventId)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
   },
   getQuestMissions(eventId: string) {
-    return questMissions.filter((mission) => mission.eventId === eventId && mission.status !== "draft");
+    return questMissions.filter(
+      (mission) => mission.eventId === eventId && mission.status !== "draft",
+    );
   },
   joinFan(eventCode: string, nickname: string, deviceId?: string) {
     const event = this.getEventByCode(eventCode);
@@ -431,7 +648,9 @@ export const store = {
     const joinState = this.getJoinState(event);
     if (!joinState.canJoin) return { error: joinState.reason };
 
-    const existing = [...fans.values()].find((fan) => fan.deviceId === deviceId && deviceId);
+    const existing = [...fans.values()].find(
+      (fan) => fan.deviceId === deviceId && deviceId,
+    );
     const fan = existing || {
       id: makeId("fan"),
       nickname,
@@ -441,9 +660,16 @@ export const store = {
 
     if (!existing) fans.set(fan.id, fan);
     participants.add(`${event.id}:${fan.id}`);
-    return { fan, event };
+    return {
+      fan: existing ? { ...fan, nickname: existing.nickname } : fan,
+      event,
+    };
   },
-  submitBeatBuzzer(input: Omit<BeatBuzzerRun, "id" | "createdAt" | "durationSeconds"> & { durationSeconds?: number }) {
+  submitBeatBuzzer(
+    input: Omit<BeatBuzzerRun, "id" | "createdAt" | "durationSeconds"> & {
+      durationSeconds?: number;
+    },
+  ) {
     const run: BeatBuzzerRun = {
       ...input,
       id: makeId("run"),
@@ -451,60 +677,148 @@ export const store = {
       createdAt: new Date().toISOString(),
     };
     beatBuzzerRuns.push(run);
-    this.upsertLeaderboardEntry({ eventId: input.eventId, fanId: input.fanId, module: "beat_buzzer", score: input.score });
+    this.upsertLeaderboardEntry({
+      eventId: input.eventId,
+      fanId: input.fanId,
+      module: "beat_buzzer",
+      score: input.score,
+    });
     return run;
   },
-  submitPredictions(eventId: string, fanId: string, answers: { questionId: string; selectedAnswer: string }[]) {
+  submitPredictions(
+    eventId: string,
+    fanId: string,
+    answers: { questionId: string; selectedAnswer: string }[],
+  ) {
     let total = 0;
     for (const answer of answers) {
-      const question = predictionQuestions.find((item) => item.id === answer.questionId && item.eventId === eventId);
+      const question = predictionQuestions.find(
+        (item) => item.id === answer.questionId && item.eventId === eventId,
+      );
       if (!question) continue;
-      const existing = predictionAnswers.find((item) => item.questionId === answer.questionId && item.fanId === fanId);
+      const existing = predictionAnswers.find(
+        (item) => item.questionId === answer.questionId && item.fanId === fanId,
+      );
       if (existing) continue;
-      const isCorrect = question.correctAnswer ? question.correctAnswer === answer.selectedAnswer : undefined;
-      const pointsAwarded = isCorrect === true ? question.points : question.correctAnswer ? 0 : Math.max(2, Math.floor(question.points / 5));
+      const isCorrect = question.correctAnswer
+        ? question.correctAnswer === answer.selectedAnswer
+        : undefined;
+      const pointsAwarded =
+        isCorrect === true
+          ? question.points
+          : question.correctAnswer
+            ? 0
+            : Math.max(2, Math.floor(question.points / 5));
       total += pointsAwarded;
-      predictionAnswers.push({ questionId: answer.questionId, eventId, fanId, selectedAnswer: answer.selectedAnswer, isCorrect, pointsAwarded });
+      predictionAnswers.push({
+        questionId: answer.questionId,
+        eventId,
+        fanId,
+        selectedAnswer: answer.selectedAnswer,
+        isCorrect,
+        pointsAwarded,
+      });
     }
-    if (total > 0) this.upsertLeaderboardEntry({ eventId, fanId, module: "predictions", score: total });
+    if (total > 0)
+      this.upsertLeaderboardEntry({
+        eventId,
+        fanId,
+        module: "predictions",
+        score: total,
+      });
     return { pointsAwarded: total };
   },
-  submitVote(eventId: string, fanId: string, categoryId: string, playerId?: string, optionLabel?: string) {
-    const existingIndex = votes.findIndex((vote) => vote.categoryId === categoryId && vote.fanId === fanId);
+  submitVote(
+    eventId: string,
+    fanId: string,
+    categoryId: string,
+    playerId?: string,
+    optionLabel?: string,
+  ) {
+    const existingIndex = votes.findIndex(
+      (vote) => vote.categoryId === categoryId && vote.fanId === fanId,
+    );
     const vote = { eventId, fanId, categoryId, playerId, optionLabel };
     if (existingIndex >= 0) votes[existingIndex] = vote;
     else votes.push(vote);
     return vote;
   },
-  submitTrivia(eventId: string, fanId: string, questionId: string, selectedAnswer: string, responseTimeMs: number) {
-    const question = triviaQuestions.find((item) => item.id === questionId && item.eventId === eventId);
+  submitTrivia(
+    eventId: string,
+    fanId: string,
+    questionId: string,
+    selectedAnswer: string,
+    responseTimeMs: number,
+  ) {
+    const question = triviaQuestions.find(
+      (item) => item.id === questionId && item.eventId === eventId,
+    );
     if (!question) return null;
     const isCorrect = question.correctAnswer === selectedAnswer;
-    const speedBonus = Math.max(0, Math.ceil((question.timeLimitSeconds * 1000 - responseTimeMs) / 1000));
+    const speedBonus = Math.max(
+      0,
+      Math.ceil((question.timeLimitSeconds * 1000 - responseTimeMs) / 1000),
+    );
     const pointsAwarded = isCorrect ? 10 + speedBonus : 0;
-    if (pointsAwarded) this.upsertLeaderboardEntry({ eventId, fanId, module: "trivia", score: pointsAwarded });
+    if (pointsAwarded)
+      this.upsertLeaderboardEntry({
+        eventId,
+        fanId,
+        module: "trivia",
+        score: pointsAwarded,
+      });
     return { isCorrect, pointsAwarded };
   },
   completeQuest(eventId: string, fanId: string, qrCode: string) {
-    const mission = questMissions.find((item) => item.eventId === eventId && item.qrCode === qrCode);
+    const mission = questMissions.find(
+      (item) => item.eventId === eventId && item.qrCode === qrCode,
+    );
     if (!mission) return null;
     const completionKey = `${mission.id}:${fanId}`;
-    if (questCompletions.has(completionKey)) return { mission, alreadyCompleted: true, pointsAwarded: 0 };
+    if (questCompletions.has(completionKey))
+      return { mission, alreadyCompleted: true, pointsAwarded: 0 };
     questCompletions.add(completionKey);
-    this.upsertLeaderboardEntry({ eventId, fanId, module: "quest", score: mission.points });
+    this.upsertLeaderboardEntry({
+      eventId,
+      fanId,
+      module: "quest",
+      score: mission.points,
+    });
     return { mission, alreadyCompleted: false, pointsAwarded: mission.points };
   },
-  upsertLeaderboardEntry({ eventId, fanId, module, score }: { eventId: string; fanId: string; module: ModuleKey; score: number }) {
+  upsertLeaderboardEntry({
+    eventId,
+    fanId,
+    module,
+    score,
+  }: {
+    eventId: string;
+    fanId: string;
+    module: ModuleKey;
+    score: number;
+  }) {
     const key = leaderboardKey(eventId, fanId, module);
     const existing = leaderboard.get(key);
     if (!existing || score > existing.score) {
-      leaderboard.set(key, { eventId, fanId, nickname: fanNickname(fanId), module, score, updatedAt: new Date().toISOString() });
+      leaderboard.set(key, {
+        eventId,
+        fanId,
+        nickname: fanNickname(fanId),
+        module,
+        score,
+        updatedAt: new Date().toISOString(),
+      });
     }
     if (module !== "overall") this.recalculateOverall(eventId, fanId);
   },
   recalculateOverall(eventId: string, fanId: string) {
-    const total = (["beat_buzzer", "predictions", "trivia", "quest"] as ModuleKey[]).reduce((sum, module) => {
-      return sum + (leaderboard.get(leaderboardKey(eventId, fanId, module))?.score || 0);
+    const total = (
+      ["beat_buzzer", "predictions", "trivia", "quest"] as ModuleKey[]
+    ).reduce((sum, module) => {
+      return (
+        sum +
+        (leaderboard.get(leaderboardKey(eventId, fanId, module))?.score || 0)
+      );
     }, 0);
     leaderboard.set(leaderboardKey(eventId, fanId, "overall"), {
       eventId,
@@ -523,45 +837,68 @@ export const store = {
   },
   getPredictionResults(eventId: string) {
     return this.getPredictions(eventId).map((question) => {
-      const answers = predictionAnswers.filter((answer) => answer.questionId === question.id);
+      const answers = predictionAnswers.filter(
+        (answer) => answer.questionId === question.id,
+      );
       const total = answers.length || 1;
       return {
         question,
         results: question.options.map((option) => ({
           option,
-          count: answers.filter((answer) => answer.selectedAnswer === option).length,
-          percent: Math.round((answers.filter((answer) => answer.selectedAnswer === option).length / total) * 100),
+          count: answers.filter((answer) => answer.selectedAnswer === option)
+            .length,
+          percent: Math.round(
+            (answers.filter((answer) => answer.selectedAnswer === option)
+              .length /
+              total) *
+              100,
+          ),
         })),
       };
     });
   },
   getVoteResults(eventId: string) {
-    return votingCategories.filter((category) => category.eventId === eventId).map((category) => {
-      const categoryVotes = votes.filter((vote) => vote.categoryId === category.id);
-      return {
-        category,
-        results: this.getPlayers(eventId).map((player) => ({
-          player,
-          count: categoryVotes.filter((vote) => vote.playerId === player.id).length,
-        })).sort((a, b) => b.count - a.count),
-      };
-    });
+    return votingCategories
+      .filter((category) => category.eventId === eventId)
+      .map((category) => {
+        const categoryVotes = votes.filter(
+          (vote) => vote.categoryId === category.id,
+        );
+        return {
+          category,
+          results: this.getPlayers(eventId)
+            .map((player) => ({
+              player,
+              count: categoryVotes.filter((vote) => vote.playerId === player.id)
+                .length,
+            }))
+            .sort((a, b) => b.count - a.count),
+        };
+      });
   },
   getAnalytics(eventId: string) {
-    const eventParticipants = [...participants].filter((value) => value.startsWith(`${eventId}:`)).length;
+    const eventParticipants = [...participants].filter((value) =>
+      value.startsWith(`${eventId}:`),
+    ).length;
     const eventRuns = beatBuzzerRuns.filter((run) => run.eventId === eventId);
     const scores = eventRuns.map((run) => run.score);
     return {
       totalJoinedFans: eventParticipants,
       totalBeatBuzzerPlays: eventRuns.length + 3,
-      averageBeatBuzzerScore: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 47,
+      averageBeatBuzzerScore: scores.length
+        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+        : 47,
       topBeatBuzzerScore: Math.max(52, ...scores),
-      totalPredictionsSubmitted: predictionAnswers.filter((answer) => answer.eventId === eventId).length,
+      totalPredictionsSubmitted: predictionAnswers.filter(
+        (answer) => answer.eventId === eventId,
+      ).length,
       totalTriviaAnswers: 0,
       triviaAccuracyRate: 0,
       totalMvpVotes: votes.filter((vote) => vote.eventId === eventId).length,
       totalQuestCompletions: [...questCompletions].length,
-      sponsorMissionScans: [...questCompletions].filter((completion) => completion.startsWith("quest_1:")).length,
+      sponsorMissionScans: [...questCompletions].filter((completion) =>
+        completion.startsWith("quest_1:"),
+      ).length,
       mostActiveFans: this.getLeaderboard(eventId, "overall").slice(0, 5),
     };
   },
